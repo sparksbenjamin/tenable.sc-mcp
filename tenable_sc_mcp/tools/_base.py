@@ -14,7 +14,7 @@ from mcp_types import ToolAnnotations
 
 from tenable_sc_mcp.client import SCClient
 from tenable_sc_mcp.config import Settings
-from tenable_sc_mcp.dispatch import build_path, example_call
+from tenable_sc_mcp.dispatch import build_path
 from tenable_sc_mcp.errors import SCError
 
 logger = logging.getLogger(__name__)
@@ -110,10 +110,11 @@ def op_dry_run(op: dict, path_params=None, query=None, body=None) -> str:
     )
 
 
-def invalid_usage(op: dict, **details: Any) -> dict:
-    """Shared shape for 'you called this wrong' answers."""
-    return {
-        "ok": False,
-        "error": {"code": "invalid_argument", **details},
-        "example": example_call(op),
-    }
+__all__ = [
+    "AppContext",
+    "dumps",
+    "dry_run_payload",
+    "op_dry_run",
+    "sc_tool",
+    "tool_error_payload",
+]

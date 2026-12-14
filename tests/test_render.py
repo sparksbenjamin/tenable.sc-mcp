@@ -59,6 +59,19 @@ def test_scan_result_usable_and_manageable_merge_without_duplicates():
     assert total == 3
 
 
+def test_hosts_search_envelope_is_paginated():
+    body = {
+        "results": [{"ipAddress": "10.0.0.5"}],
+        "totalRecords": "1",
+        "returnedRecords": 1,
+        "startOffset": "0",
+        "endOffset": "50",
+    }
+    items, total = extract_lists(body)
+    assert len(items) == 1
+    assert total == 1
+
+
 def test_analysis_envelope_reports_total_records():
     body = {
         "results": [{"ip": "1.1.1.1"}, {"ip": "2.2.2.2"}],

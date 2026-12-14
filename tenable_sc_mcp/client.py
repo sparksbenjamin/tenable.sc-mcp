@@ -374,8 +374,6 @@ class SCClient:
             kwargs["json"] = json
         if timeout is not None:
             kwargs["timeout"] = httpx.Timeout(timeout, connect=15.0)
-        if method in IDEMPOTENT_METHODS:
-            return await client.request(method, f"/{path}", **kwargs)
         return await client.request(method, f"/{path}", **kwargs)
 
     # ------------------------------------------------------------- convenience
@@ -404,9 +402,10 @@ class SCClient:
         self, path: str, files: dict[str, tuple[str, bytes]], *, field: str = "Filedata"
     ) -> SCResponse:
         """POST a file as multipart/form-data (SC expects the part named Filedata)."""
-        await (
-            self._ensure_auth()
-        ) if self.settings.auth_mode == "session" else await self._ensure_client()
+        if self.settings.auth_mode == "session":
+            await self._ensure_auth()
+        else:
+            await self._ensure_client()
         client = self._client
         assert client is not None
         headers = self._auth_headers()

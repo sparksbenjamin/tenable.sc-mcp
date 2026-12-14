@@ -12,8 +12,8 @@
 ## ARC Template
   arc_template.categories                              GET    /arcTemplate/categories
   arc_template.get                                     GET    /arcTemplate/{id}
+  arc_template.image                                   GET    /arcTemplate/{template_id}/image
   arc_template.list                                    GET    /arcTemplate
-  arc_template_image.list                              GET    /arcTemplate/{template_id}/image
 ## Accept Risk Rule
   accept_risk_rule.apply                               POST   /acceptRiskRule/apply
   accept_risk_rule.create                              POST   /acceptRiskRule
@@ -141,8 +141,8 @@
 ## Dashboard Template
   dashboard_template.categories                        GET    /dashboardTemplate/categories
   dashboard_template.get                               GET    /dashboardTemplate/{id}
+  dashboard_template.image                             GET    /dashboardTemplate/{template_id}/image
   dashboard_template.list                              GET    /dashboardTemplate
-  dashboard_template_image.list                        GET    /dashboardTemplate/{template_id}/image
 ## Device Information
   device_info.get                                      GET    /deviceInfo
 ## Director Insights
@@ -329,8 +329,8 @@
 ## Report Template
   report_template.categories                           GET    /reportTemplate/categories
   report_template.get                                  GET    /reportTemplate/{id}
+  report_template.image                                GET    /reportTemplate/{template_id}/image/{sequence_id}
   report_template.list                                 GET    /reportTemplate
-  report_template_image.get                            GET    /reportTemplate/{template_id}/image/{sequence_id}
 ## Repository
   repository.asset_intersections                       GET    /repository/{id}/assetIntersections
   repository.authorize                                 POST   /repository/authorize

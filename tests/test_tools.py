@@ -83,6 +83,16 @@ async def test_call_dry_run_sends_nothing(server, sc):
     assert len(sc.requests) == before
 
 
+async def test_call_distinguishes_json_image_crud_from_image_bytes(server):
+    listing = await call(server, "tsc_call", {"operation": "report_image.list"})
+    assert listing["data"]["items"][0]["name"] == "logo.png"
+
+    image = await call(server, "tsc_call", {"operation": "arc_template.image",
+                                            "path_params": {"template_id": 2}})
+    assert image["encoding"] == "base64"
+    assert image["content_type"] == "image/png"
+
+
 async def test_call_rejects_bad_path_params_with_example(server):
     payload = await call_error(server, "tsc_call", {"operation": "scan.launch"})
     assert payload["error"]["code"] == "invalid_argument"
@@ -335,7 +345,8 @@ async def test_asset_tag_read_modify_write(server):
 
     dry = await call(server, "tsc_asset_tag", {"asset_id": 4, "add": ["new"], "dry_run": True})
     assert dry["dry_run"] is True
-    assert dry["request"]["body"]["tags"] == ["prod", "pci", "new"]
+    # SC takes tags as a comma-separated string on /asset
+    assert dry["request"]["body"]["tags"] == "prod,pci,new"
 
     bad = await call_error(server, "tsc_asset_tag", {"asset_id": 4})
     assert bad["error"]["code"] == "invalid_argument"
@@ -344,9 +355,10 @@ async def test_asset_tag_read_modify_write(server):
 async def test_hosts_criticality_uses_its_own_filter_dialect(server, sc):
     payload = await call(server, "tsc_hosts_criticality", {"acr_min": 7})
     assert payload["data"]["count"] == 1
+    assert payload["data"]["items"][0]["acr"]["score"] == "9"
     sent = [r for r in sc.requests if r.path == "hosts/search"][-1]
     assert sent.body["filters"] == {
-        "and": [{"property": "acrScore", "operator": ">=", "value": "7.0"}]
+        "and": [{"property": "assetCriticalityRating", "operator": "eq", "value": "7-10"}]
     }
 
 

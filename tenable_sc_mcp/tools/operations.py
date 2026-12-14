@@ -689,7 +689,9 @@ def register(mcp, ctx: AppContext) -> None:
             if tag not in merged:
                 merged.append(tag)
         patch_op = _op("asset.update")
-        body = {"tags": merged}
+        # SC expects `tags` as a comma-separated string on /asset (POST and PATCH),
+        # even though GET /asset/tag returns an array of names.
+        body = {"tags": ",".join(merged)}
         if dry_run:
             return dry_run_payload(
                 operation=patch_op["id"],
@@ -724,8 +726,9 @@ def register(mcp, ctx: AppContext) -> None:
         tool builds it for you.
 
         Args:
-            hosts: optional comma-separated IPs to look up.
-            acr_min: only hosts with an ACR at or above this score.
+            hosts: optional comma-separated IPs (or ranges) to look up.
+            acr_min: only hosts whose ACR is at or above this score (sent as the
+                "acr_min-10" range the endpoint requires).
             limit: page size (default 50).
             offset: page offset.
 
@@ -735,10 +738,18 @@ def register(mcp, ctx: AppContext) -> None:
         op = _op("hosts.search")
         clauses: list[dict[str, Any]] = []
         if acr_min is not None:
-            clauses.append({"property": "acrScore", "operator": ">=", "value": str(acr_min)})
+            # /hosts/search takes RANGES with operator "eq": "1-5", "7-10".
+            clauses.append(
+                {
+                    "property": "assetCriticalityRating",
+                    "operator": "eq",
+                    "value": f"{int(acr_min)}-10",
+                }
+            )
         if hosts:
-            for host in [h.strip() for h in hosts.split(",") if h.strip()]:
-                clauses.append({"property": "ip", "operator": "=", "value": host})
+            entries = [h.strip() for h in hosts.split(",") if h.strip()]
+            if entries:
+                clauses.append({"property": "ip", "operator": "eq", "value": ",".join(entries)})
         body: dict[str, Any] = {
             "startOffset": int(offset),
             "endOffset": int(offset) + max(1, min(int(limit), 500)),

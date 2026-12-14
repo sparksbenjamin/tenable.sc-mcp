@@ -29,7 +29,9 @@ from tenable_sc_mcp.errors import InvalidArgumentError
 from tenable_sc_mcp.render import render, render_binary
 from tenable_sc_mcp.tools._base import AppContext, dry_run_payload, dumps, op_dry_run, sc_tool
 
-BINARY_SUFFIXES = ("/download", "/export", "/image")
+# Endpoints that return file bytes. Note /report/image is JSON CRUD, while the
+# template image endpoints serve PNG bytes — so plain "/image" is not enough.
+BINARY_PREFIXES = ("/arcTemplate/", "/dashboardTemplate/", "/reportTemplate/")
 
 
 def _op_summary(op: dict) -> dict:
@@ -332,15 +334,25 @@ async def _upload_via_body(ctx: AppContext, body: Any) -> str:
 
 
 def _is_binary(op: dict) -> bool:
+    """True when this catalogued operation returns file bytes, not JSON."""
     path = op["path"]
     if "/attachment/" in path:
         return True
-    return any(path.endswith(suffix) for suffix in BINARY_SUFFIXES)
+    if path.endswith("/download") or path.endswith("/export"):
+        return True
+    return any(path.startswith(prefix) for prefix in BINARY_PREFIXES) and "/image" in path
 
 
 def _looks_binary_path(path: str) -> bool:
+    """Raw-passthrough equivalent of _is_binary (no catalog entry available)."""
     lowered = path.lower()
-    return "/download" in lowered or lowered.endswith("/export") or "/image" in lowered
+    if lowered.endswith("/download") or lowered.endswith("/export"):
+        return True
+    if "/attachment/" in lowered:
+        return True
+    return any(lowered.startswith(prefix.lower()) for prefix in BINARY_PREFIXES) and (
+        "/image" in lowered
+    )
 
 
 def _filename_for(op: dict, path_params: dict) -> str:

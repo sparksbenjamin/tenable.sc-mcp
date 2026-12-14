@@ -26,7 +26,6 @@ from __future__ import annotations
 import base64
 import json
 import re
-from collections.abc import Iterable
 from datetime import UTC, datetime
 from typing import Any
 
@@ -293,21 +292,3 @@ def _looks_textual(content: bytes, content_type: str) -> bool:
 def _dump(payload: Any, force_compact: bool = False) -> str:
     pretty = (not force_compact) and _json_size(payload) <= PRETTY_LIMIT
     return json.dumps(payload, indent=2 if pretty else None, ensure_ascii=False, default=str)
-
-
-def summarize_names(items: Iterable[Any], limit: int = 10) -> str:
-    """'name (id)' list used by error hints and did-you-mean suggestions."""
-    names = []
-    for item in items:
-        if isinstance(item, dict):
-            ident = item.get("id")
-            name = item.get("name") or item.get("description")
-            if name and ident not in (None, ""):
-                names.append(f"{name} [{ident}]")
-            elif name:
-                names.append(str(name))
-        elif item is not None:
-            names.append(str(item))
-        if len(names) >= limit:
-            break
-    return ", ".join(names)

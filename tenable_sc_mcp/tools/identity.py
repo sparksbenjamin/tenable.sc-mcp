@@ -101,8 +101,9 @@ def register(mcp, ctx: AppContext) -> None:
         for path in ("v1/license", "all/licenseInfo"):
             try:
                 resp = await ctx.client.request("GET", path, mutate=False)
+                label = "license.get" if path.startswith("v1/") else "license_info.get"
                 return render(
-                    operation=f"license.{path.split('/')[-1]}",
+                    operation=label,
                     body=resp.payload,
                     method="GET",
                     path=resp.path,

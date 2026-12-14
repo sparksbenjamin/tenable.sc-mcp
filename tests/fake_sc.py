@@ -157,7 +157,8 @@ ASSETS = [
         "id": "4",
         "name": "PCI hosts",
         "type": "static",
-        "tags": ["prod", "pci"],
+        # SC stores tags as a comma-separated string on the asset record
+        "tags": "prod,pci",
         "typeFields": {"definedIPs": "10.0.0.5,10.0.0.6"},
         "createdTime": "1700000000",
     },
@@ -467,6 +468,10 @@ class FakeSecurityCenter:
                 content=b"diagnostics-bytes", content_type="application/octet-stream"
             ),
         )
+        self.route("GET", "report/image", lambda r: Response(body=envelope([
+            {"id": "1", "name": "logo.png"}])))
+        self.route("GET", r"arcTemplate/\d+/image", lambda r: Response(
+            content=b"\x89PNG\r\n\x1a\n", content_type="image/png"))
         self.route("GET", r"error/(\d+)", self._sc_error)
         self.route("GET", r"http-error/(\d+)", self._http_error)
         self.route("POST", "slow", self._slow)
@@ -598,15 +603,32 @@ class FakeSecurityCenter:
                 )
             )
         rows = [
-            {"ip": "10.0.0.5", "acrScore": "9.0", "reasons": ["exploit"]},
-            {"ip": "10.0.0.6", "acrScore": "4.0", "reasons": []},
+            {"ipAddress": "10.0.0.5", "acr": {"score": "9"}, "aes": {"score": "496"}},
+            {"ipAddress": "10.0.0.6", "acr": {"score": "4"}, "aes": {"score": "120"}},
         ]
         if isinstance(filters, dict):
             for clause in filters.get("and", []):
-                if clause.get("property") == "acrScore":
-                    threshold = float(clause.get("value", 0))
-                    rows = [row for row in rows if float(row["acrScore"]) >= threshold]
-        return Response(body=envelope(rows))
+                if clause.get("property") == "assetCriticalityRating":
+                    low, _, high = str(clause.get("value", "1-10")).partition("-")
+                    rows = [
+                        row
+                        for row in rows
+                        if int(low or 1) <= int(row["acr"]["score"]) <= int(high or 10)
+                    ]
+        start = int(body.get("startOffset") or 0)
+        end = int(body.get("endOffset") or 50)
+        page = rows[start:end]
+        return Response(
+            body=envelope(
+                {
+                    "totalRecords": str(len(rows)),
+                    "returnedRecords": len(page),
+                    "startOffset": str(start),
+                    "endOffset": str(end),
+                    "results": page,
+                }
+            )
+        )
 
     def _asset_get(self, request: Request) -> Response:
         return Response(body=envelope(ASSETS[0]))
