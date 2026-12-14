@@ -87,8 +87,9 @@ async def test_call_distinguishes_json_image_crud_from_image_bytes(server):
     listing = await call(server, "tsc_call", {"operation": "report_image.list"})
     assert listing["data"]["items"][0]["name"] == "logo.png"
 
-    image = await call(server, "tsc_call", {"operation": "arc_template.image",
-                                            "path_params": {"template_id": 2}})
+    image = await call(
+        server, "tsc_call", {"operation": "arc_template.image", "path_params": {"template_id": 2}}
+    )
     assert image["encoding"] == "base64"
     assert image["content_type"] == "image/png"
 

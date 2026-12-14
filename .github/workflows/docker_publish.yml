@@ -23,7 +23,7 @@ jobs:
           python-version: "3.12"
       - run: sudo apt-get update && sudo apt-get install -y openssl
       - run: pip install -e ".[test]"
-      - run: pytest -q
+      - run: python -m pytest -q
 
   build-and-push:
     needs: test

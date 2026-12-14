@@ -468,10 +468,16 @@ class FakeSecurityCenter:
                 content=b"diagnostics-bytes", content_type="application/octet-stream"
             ),
         )
-        self.route("GET", "report/image", lambda r: Response(body=envelope([
-            {"id": "1", "name": "logo.png"}])))
-        self.route("GET", r"arcTemplate/\d+/image", lambda r: Response(
-            content=b"\x89PNG\r\n\x1a\n", content_type="image/png"))
+        self.route(
+            "GET",
+            "report/image",
+            lambda r: Response(body=envelope([{"id": "1", "name": "logo.png"}])),
+        )
+        self.route(
+            "GET",
+            r"arcTemplate/\d+/image",
+            lambda r: Response(content=b"\x89PNG\r\n\x1a\n", content_type="image/png"),
+        )
         self.route("GET", r"error/(\d+)", self._sc_error)
         self.route("GET", r"http-error/(\d+)", self._http_error)
         self.route("POST", "slow", self._slow)

@@ -42,9 +42,9 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y openssl
       - run: pip install -e ".[test]"
       - name: Unit and integration tests
-        run: pytest -q
+        run: python -m pytest -q
       - name: End-to-end tests (real MCP protocol over stdio)
-        run: pytest -q -m slow
+        run: python -m pytest -q -m slow
 
   catalog:
     name: Catalog is in sync with the docs snapshot
