@@ -1,0 +1,34 @@
+[
+ {
+  "family": "Ticket",
+  "path": "/ticket",
+  "method": "GET",
+  "description": "Gets the list of tickets. Ticket endpoints are undocumented in current SC API docs but implemented by pyTenable and present on SC 5.x.",
+  "fields": ["id", "name", "status", "classification", "assignee", "description", "notes", "createdTime", "modifiedTime", "queries"],
+  "params": ["fields"]
+ },
+ {
+  "family": "Ticket",
+  "path": "/ticket",
+  "method": "POST",
+  "description": "Creates a ticket: name and assignee {id} are required; status, classification, description, notes, queries optional.",
+  "fields": [],
+  "params": ["name", "assignee", "status", "classification", "description", "notes", "queries"]
+ },
+ {
+  "family": "Ticket",
+  "path": "/ticket/{ticket_id}",
+  "method": "GET",
+  "description": "Gets the ticket associated with {ticket_id}.",
+  "fields": ["id", "name", "status", "classification", "assignee", "description", "notes", "createdTime", "modifiedTime", "queries"],
+  "params": ["fields"]
+ },
+ {
+  "family": "Ticket",
+  "path": "/ticket/{ticket_id}",
+  "method": "PATCH",
+  "description": "Edits the ticket associated with {ticket_id}: status, classification, assignee, description, notes.",
+  "fields": [],
+  "params": ["status", "classification", "assignee", "description", "notes"]
+ }
+]

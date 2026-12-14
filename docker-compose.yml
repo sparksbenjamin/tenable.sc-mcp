@@ -1,0 +1,45 @@
+services:
+  tenable-sc-mcp:
+    build: .
+    image: ghcr.io/sparksbenjamin/tenable.sc-mcp:latest
+    container_name: tenable-sc-mcp
+    restart: unless-stopped
+    init: true
+    ports:
+      - "${MCP_PORT:-8080}:8080"
+    environment:
+      # --- Tenable.sc target -------------------------------------------------
+      SC_HOST: ${SC_HOST:?set SC_HOST, e.g. https://securitycenter.example.com}
+      SC_PORT: ${SC_PORT:-443}
+      SC_VERIFY_SSL: ${SC_VERIFY_SSL:-true}
+      SC_CA_BUNDLE: ${SC_CA_BUNDLE:-}
+
+      # --- Credentials: API keys (preferred) or username/password -----------
+      SC_ACCESS_KEY: ${SC_ACCESS_KEY:-}
+      SC_SECRET_KEY: ${SC_SECRET_KEY:-}
+      SC_USERNAME: ${SC_USERNAME:-}
+      SC_PASSWORD: ${SC_PASSWORD:-}
+
+      # --- Safety ------------------------------------------------------------
+      SC_READ_ONLY: ${SC_READ_ONLY:-false}
+
+      # --- MCP transport -----------------------------------------------------
+      MCP_TRANSPORT: streamable-http
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: 8080
+      # Set when the client reaches the server through a proxy/hostname:
+      # Leave empty for loopback-only access; set to the client-facing hostname
+      # (e.g. "mcp.example.com,mcp.example.com:*") when a proxy sits in front.
+      MCP_ALLOWED_HOSTS: ${MCP_ALLOWED_HOSTS:-}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp

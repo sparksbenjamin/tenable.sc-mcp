@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint (ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff
+      - run: ruff check tenable_sc_mcp tests scripts
+      - run: ruff format --check tenable_sc_mcp tests scripts
+
+  test:
+    name: Tests (python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install openssl (used to mint the test TLS certificate)
+        run: sudo apt-get update && sudo apt-get install -y openssl
+      - run: pip install -e ".[test]"
+      - name: Unit and integration tests
+        run: pytest -q
+      - name: End-to-end tests (real MCP protocol over stdio)
+        run: pytest -q -m slow
+
+  catalog:
+    name: Catalog is in sync with the docs snapshot
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[test]"
+      - name: Regenerate and fail on drift
+        run: |
+          python scripts/generate_catalog.py
+          git diff --exit-code tenable_sc_mcp/catalog.py || {
+            echo "::error::catalog.py is out of date — run scripts/generate_catalog.py"
+            exit 1
+          }
+
+  docker:
+    name: Docker image builds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          load: true
+          tags: tenable-sc-mcp:ci
+          cache-from: type=gha
+      - name: Container answers /health
+        run: |
+          docker run -d --name smoke -p 8080:8080 \
+            -e SC_HOST=https://127.0.0.1 \
+            -e SC_ACCESS_KEY=ak -e SC_SECRET_KEY=sk \
+            tenable-sc-mcp:ci
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8080/health; then exit 0; fi
+            sleep 1
+          done
+          docker logs smoke
+          exit 1

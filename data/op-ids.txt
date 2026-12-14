@@ -1,0 +1,479 @@
+## ARC
+  arc.copy                                             POST   /arc/{id}/copy
+  arc.create                                           POST   /arc
+  arc.delete                                           DELETE /arc/{id}
+  arc.export                                           POST   /arc/{id}/export
+  arc.get                                              GET    /arc/{id}
+  arc.import                                           POST   /arc/import
+  arc.list                                             GET    /arc
+  arc.refresh                                          POST   /arc/{id}/refresh
+  arc.share                                            POST   /arc/{id}/share
+  arc.update                                           PATCH  /arc/{id}
+## ARC Template
+  arc_template.categories                              GET    /arcTemplate/categories
+  arc_template.get                                     GET    /arcTemplate/{id}
+  arc_template.list                                    GET    /arcTemplate
+  arc_template_image.list                              GET    /arcTemplate/{template_id}/image
+## Accept Risk Rule
+  accept_risk_rule.apply                               POST   /acceptRiskRule/apply
+  accept_risk_rule.create                              POST   /acceptRiskRule
+  accept_risk_rule.delete                              DELETE /acceptRiskRule/{id}
+  accept_risk_rule.get                                 GET    /acceptRiskRule/{id}
+  accept_risk_rule.list                                GET    /acceptRiskRule
+## Agent Group
+  agent_group.get                                      GET    /agentGroup/{id}
+  agent_group.remote                                   GET    /agentGroup/{agent_scanner_id}/remote
+## Agent Results Sync
+  agent_results_sync.copy                              POST   /agentResultsSync/{id}/copy
+  agent_results_sync.create                            POST   /agentResultsSync
+  agent_results_sync.delete                            DELETE /agentResultsSync/{id}
+  agent_results_sync.get                               GET    /agentResultsSync/{id}
+  agent_results_sync.launch                            POST   /agentResultsSync/{id}/launch
+  agent_results_sync.list                              GET    /agentResultsSync
+  agent_results_sync.update                            PATCH  /agentResultsSync/{id}
+## Agent Scan
+  agent_scan.create                                    POST   /agentScan
+  agent_scan.delete                                    DELETE /agentScan/{id}
+  agent_scan.get                                       GET    /agentScan/{id}
+  agent_scan.launch                                    POST   /agentScan/{id}/launch
+  agent_scan.list                                      GET    /agentScan
+  agent_scan.update                                    PATCH  /agentScan/{id}
+## Alert
+  alert.create                                         POST   /alert
+  alert.delete                                         DELETE /alert/{id}
+  alert.execute                                        POST   /alert/{id}/execute
+  alert.get                                            GET    /alert/{id}
+  alert.list                                           GET    /alert
+  alert.update                                         PATCH  /alert/{id}
+## Analysis
+  analysis.download                                    POST   /analysis/download
+  analysis.run                                         POST   /analysis
+## Asset
+  asset.create                                         POST   /asset
+  asset.delete                                         DELETE /asset/{id}
+  asset.export                                         GET    /asset/{id}/export
+  asset.get                                            GET    /asset/{id}
+  asset.import                                         POST   /asset/import
+  asset.list                                           GET    /asset
+  asset.list_tags                                      GET    /asset/tag
+  asset.refresh                                        POST   /asset/{id}/refresh
+  asset.share                                          POST   /asset/{id}/share
+  asset.test_ldap_query                                POST   /asset/testLDAPQuery
+  asset.update                                         PATCH  /asset/{id}
+## Asset Template
+  asset_template.categories                            GET    /assetTemplate/categories
+  asset_template.get                                   GET    /assetTemplate/{id}
+  asset_template.list                                  GET    /assetTemplate
+## Attribute Set
+  attribute_set.create                                 POST   /attributeSet
+  attribute_set.delete                                 DELETE /attributeSet/{id}
+  attribute_set.get                                    GET    /attributeSet/{id}
+  attribute_set.list                                   GET    /attributeSet
+  attribute_set.types                                  GET    /attributeSet/types
+  attribute_set.update                                 PATCH  /attributeSet/{id}
+## AuditFile
+  audit_file.create                                    POST   /auditFile
+  audit_file.delete                                    DELETE /auditFile/{id}
+  audit_file.export                                    GET    /auditFile/{id}/export
+  audit_file.get                                       GET    /auditFile/{id}
+  audit_file.list                                      GET    /auditFile
+  audit_file.refresh                                   POST   /auditFile/{id}/refresh
+  audit_file.share                                     POST   /auditFile/{id}/share
+  audit_file.update                                    PATCH  /auditFile/{id}
+## AuditFile Template
+  audit_file_template.categories                       GET    /auditFileTemplate/categories
+  audit_file_template.get                              GET    /auditFileTemplate/{id}
+  audit_file_template.list                             GET    /auditFileTemplate
+## Bulk
+  bulk.execute                                         POST   /bulk
+## Configuration
+  config.get                                           GET    /config/{id}
+  config.list                                          GET    /config
+  config.query                                         GET    /config/query
+  config.register_license                              POST   /config/license/register
+  config.register_plugins                              POST   /config/plugins/register
+  config.reset_plugins                                 POST   /config/plugins/reset
+  config.test_smtp                                     POST   /config/testSMTP
+  config.update                                        PATCH  /config/{id}
+## Configuration Section
+  config_section.get                                   GET    /configSection/{id}
+  config_section.list                                  GET    /configSection
+  config_section.update                                PATCH  /configSection/{id}
+## Credential
+  credential.create                                    POST   /credential
+  credential.delete                                    DELETE /credential/{id}
+  credential.get                                       GET    /credential/{id}
+  credential.list                                      GET    /credential
+  credential.list_tags                                 GET    /credential/tag
+  credential.share                                     POST   /credential/{id}/share
+  credential.update                                    PATCH  /credential/{id}
+## Current Organization
+  current_organization.get                             GET    /currentOrganization
+## Current User
+  current_user.associate_cert                          POST   /currentUser/associateCert
+  current_user.delete_preferences                      DELETE /currentUser/preferences
+  current_user.get                                     GET    /currentUser
+  current_user.get_preferences                         GET    /currentUser/preferences
+  current_user.switch                                  POST   /currentUser/switch
+  current_user.update                                  PATCH  /currentUser
+  current_user.update_preferences                      PATCH  /currentUser/preferences
+## Custom Plugins
+  custom_plugin.list                                   GET    /customPlugins
+  custom_plugin.process                                POST   /customPlugins/{type}/process
+## Dashboard Component
+  dashboard_component.copy                             POST   /dashboard/{dashboard_id}/component/{component_id}/copy
+  dashboard_component.create                           POST   /dashboard/{dashboard_id}/component
+  dashboard_component.delete                           DELETE /dashboard/{dashboard_id}/component/{component_id}
+  dashboard_component.get                              GET    /dashboard/{dashboard_id}/component/{component_id}
+  dashboard_component.list                             GET    /dashboard/{dashboard_id}/component
+  dashboard_component.refresh                          POST   /dashboard/{dashboard_id}/component/{component_id}/refresh
+  dashboard_component.update                           PATCH  /dashboard/{dashboard_id}/component/{component_id}
+## Dashboard Tab
+  dashboard.copy                                       POST   /dashboard/{id}/copy
+  dashboard.create                                     POST   /dashboard
+  dashboard.delete                                     DELETE /dashboard/{id}
+  dashboard.export                                     POST   /dashboard/{id}/export
+  dashboard.get                                        GET    /dashboard/{id}
+  dashboard.import                                     POST   /dashboard/import
+  dashboard.list                                       GET    /dashboard
+  dashboard.share                                      POST   /dashboard/{id}/share
+  dashboard.update                                     PATCH  /dashboard/{id}
+## Dashboard Template
+  dashboard_template.categories                        GET    /dashboardTemplate/categories
+  dashboard_template.get                               GET    /dashboardTemplate/{id}
+  dashboard_template.list                              GET    /dashboardTemplate
+  dashboard_template_image.list                        GET    /dashboardTemplate/{template_id}/image
+## Device Information
+  device_info.get                                      GET    /deviceInfo
+## Director Insights
+  director_insights.get                                GET    /mgmt/insights
+## Director Organization
+  director_organization.get                            GET    /mgmt/organization/{id}
+  director_organization.list                           GET    /mgmt/organization
+## Director Repository
+  director_repository.get                              GET    /mgmt/repository/{id}
+  director_repository.list                             GET    /mgmt/repository
+## Director Scan
+  director_scan.create                                 POST   /mgmt/scan
+  director_scan.delete                                 DELETE /mgmt/scan/{id}
+  director_scan.get                                    GET    /mgmt/scan/{id}
+  director_scan.list                                   GET    /mgmt/scan
+## Director Scan Policy
+  director_policy.create                               POST   /mgmt/policy
+  director_policy.delete                               DELETE /mgmt/policy/{id}
+  director_policy.get                                  GET    /mgmt/policy/{id}
+  director_policy.list                                 GET    /mgmt/policy
+## Director Scan Result
+  director_scan_result.download                        POST   /mgmt/scanResult/{id}/download
+  director_scan_result.email                           POST   /mgmt/scanResult/{id}/email
+  director_scan_result.get                             GET    /mgmt/scanResult/{id}
+  director_scan_result.list                            GET    /mgmt/scanResult
+  director_scan_result.pause                           POST   /mgmt/scanResult/{id}/pause
+  director_scan_result.resume                          POST   /mgmt/scanResult/{id}/resume
+  director_scan_result.retrieve                        POST   /mgmt/scanResult/{id}/retrieve
+  director_scan_result.stop                            POST   /mgmt/scanResult/{id}/stop
+## Director Scan Zone
+  director_zone.create                                 POST   /mgmt/zone
+  director_zone.delete                                 DELETE /mgmt/zone/{id}
+  director_zone.get                                    GET    /mgmt/zone/{id}
+  director_zone.list                                   GET    /mgmt/zone
+  director_zone.update                                 PATCH  /mgmt/zone/{id}
+## Director Scanner
+  director_scanner.create                              POST   /mgmt/scanner
+  director_scanner.delete                              DELETE /mgmt/scanner/{id}
+  director_scanner.get                                 GET    /mgmt/scanner/{id}
+  director_scanner.list                                GET    /mgmt/scanner
+  director_scanner.update                              PATCH  /mgmt/scanner/{id}
+## Director System
+  director_system.log_files                            GET    /mgmt/system/logFiles
+  director_system.logs                                 POST   /mgmt/system/logs
+## Director User
+  director_user.get                                    GET    /mgmt/user/{id}
+## Feed
+  feed.get                                             GET    /feed/{type}
+  feed.list                                            GET    /feed
+  feed.process                                         POST   /feed/{type}/process
+  feed.update                                          POST   /feed/{type}/update
+## File
+  file.clear                                           POST   /file/clear
+  file.upload                                          POST   /file/upload
+## Freeze Window
+  freeze_window.create                                 POST   /freeze
+  freeze_window.delete                                 DELETE /freeze/{id}
+  freeze_window.get                                    GET    /freeze/{id}
+  freeze_window.list                                   GET    /freeze
+  freeze_window.update                                 PATCH  /freeze/{id}
+## Group
+  group.create                                         POST   /group
+  group.delete                                         DELETE /group/{id}
+  group.get                                            GET    /group/{id}
+  group.list                                           GET    /group
+  group.update                                         PATCH  /group/{id}
+## Hosts
+  hosts.download                                       POST   /hosts/download
+  hosts.get_by_uuid                                    GET    /hosts/uuid
+  hosts.list                                           GET    /hosts
+  hosts.search                                         POST   /hosts/search
+  hosts.update_acr                                     PATCH  /hosts/{id}/acr
+## Job
+  job.get                                              GET    /job/{id}
+  job.kill                                             POST   /job/{id}/kill
+  job.list                                             GET    /job
+## LDAP
+  ldap.create                                          POST   /ldap
+  ldap.delete                                          DELETE /ldap/{id}
+  ldap.get                                             GET    /ldap/{id}
+  ldap.list                                            GET    /ldap
+  ldap.query                                           POST   /ldap/{id}/query
+  ldap.test                                            POST   /ldap/test
+  ldap.test_by_id                                      POST   /ldap/{id}/test
+  ldap.update                                          PATCH  /ldap/{id}
+## License
+  license.get                                          GET    /v1/license
+  license.utilization                                  GET    /v1/license/utilization
+## LicenseInfo
+  license_info.get                                     GET    /all/licenseInfo
+## Linking Keys
+  linking_key.list                                     GET    /linking-keys
+  linking_key.regenerate                               POST   /linking-keys/regenerate
+## Lumin
+  lumin.get_schedule                                   GET    /lumin/assets/schedule
+  lumin.metrics                                        GET    /lumin/metrics
+  lumin.test                                           GET    /lumin/test
+  lumin.update_assets                                  PATCH  /lumin/assets
+  lumin.update_repositories                            PATCH  /lumin/repositories
+## MDM
+  mdm.get                                              GET    /mdm/{id}
+  mdm.list                                             GET    /mdm
+## Notification
+  notification.get                                     GET    /notification/{id}
+  notification.list                                    GET    /notification
+  notification.update_all                              PATCH  /notification
+## Organization
+  organization.create                                  POST   /organization
+  organization.delete                                  DELETE /organization/{id}
+  organization.get                                     GET    /organization/{id}
+  organization.list                                    GET    /organization
+  organization.list_accept_rules                       GET    /organization/{id}/acceptRiskRule
+  organization.list_recast_rules                       GET    /organization/{id}/recastRiskRule
+  organization.update                                  PATCH  /organization/{id}
+## Organization Security Manager
+  organization_security_manager.create                 POST   /organization/{org_id}/securityManager
+  organization_security_manager.delete                 DELETE /organization/{org_id}/securityManager/{id}
+  organization_security_manager.get                    GET    /organization/{org_id}/securityManager/{id}
+  organization_security_manager.list                   GET    /organization/{org_id}/securityManager
+  organization_security_manager.update                 PATCH  /organization/{org_id}/securityManager/{id}
+## Organization User
+  organization_user.get                                GET    /organization/{org_id}/user/{id}
+  organization_user.list                               GET    /organization/{org_id}/user
+## Passive Scanner (NNM)
+  passive_scanner.create                               POST   /passivescanner
+  passive_scanner.delete                               DELETE /passivescanner/{id}
+  passive_scanner.get                                  GET    /passivescanner/{id}
+  passive_scanner.list                                 GET    /passivescanner
+  passive_scanner.update                               PATCH  /passivescanner/{id}
+  passive_scanner.update_status                        POST   /passivescanner/updateStatus
+## Plugin
+  plugin.get                                           GET    /plugin/{id}
+  plugin.list                                          GET    /plugin
+## Plugin Family
+  plugin_family.get                                    GET    /pluginFamily/{id}
+  plugin_family.list                                   GET    /pluginFamily
+  plugin_family.plugins                                GET    /pluginFamily/{id}/plugins
+## Publishing Site
+  publishing_site.create                               POST   /pubSite
+  publishing_site.delete                               DELETE /pubSite/{id}
+  publishing_site.get                                  GET    /pubSite/{id}
+  publishing_site.list                                 GET    /pubSite
+  publishing_site.update                               PATCH  /pubSite/{id}
+## Query
+  query.create                                         POST   /query
+  query.delete                                         DELETE /query/{id}
+  query.get                                            GET    /query/{id}
+  query.list                                           GET    /query
+  query.list_tags                                      GET    /query/tag
+  query.share                                          POST   /query/{id}/share
+  query.update                                         PATCH  /query/{id}
+## Recast Risk Rule
+  recast_risk_rule.apply                               POST   /recastRiskRule/apply
+  recast_risk_rule.create                              POST   /recastRiskRule
+  recast_risk_rule.delete                              DELETE /recastRiskRule/{id}
+  recast_risk_rule.get                                 GET    /recastRiskRule/{id}
+  recast_risk_rule.list                                GET    /recastRiskRule
+  recast_risk_rule.update                              PATCH  /recastRiskRule/{id}
+## Report
+  report.copy                                          POST   /report/{id}/copy
+  report.delete                                        DELETE /report/{id}
+  report.download                                      POST   /report/{id}/download
+  report.email                                         POST   /report/{id}/email
+  report.get                                           GET    /report/{id}
+  report.list                                          GET    /report
+  report.send                                          POST   /report/{id}/send
+  report.stop                                          POST   /report/{id}/stop
+## Report Definition
+  report_definition.copy                               POST   /reportDefinition/{id}/copy
+  report_definition.create                             POST   /reportDefinition
+  report_definition.delete                             DELETE /reportDefinition/{id}
+  report_definition.export                             POST   /reportDefinition/{id}/export
+  report_definition.get                                GET    /reportDefinition/{id}
+  report_definition.import                             POST   /reportDefinition/import
+  report_definition.launch                             POST   /reportDefinition/{id}/launch
+  report_definition.list                               GET    /reportDefinition
+  report_definition.update                             PATCH  /reportDefinition/{id}
+## Report Image
+  report_image.create                                  POST   /report/image
+  report_image.delete                                  DELETE /report/image/{id}
+  report_image.get                                     GET    /report/image/{id}
+  report_image.list                                    GET    /report/image
+  report_image.update                                  PATCH  /report/image/{id}
+## Report Template
+  report_template.categories                           GET    /reportTemplate/categories
+  report_template.get                                  GET    /reportTemplate/{id}
+  report_template.list                                 GET    /reportTemplate
+  report_template_image.get                            GET    /reportTemplate/{template_id}/image/{sequence_id}
+## Repository
+  repository.asset_intersections                       GET    /repository/{id}/assetIntersections
+  repository.authorize                                 POST   /repository/authorize
+  repository.create                                    POST   /repository
+  repository.create_recast_rule                        POST   /repository/{id}/recastRiskRule
+  repository.delete                                    DELETE /repository/{id}
+  repository.device_info                               GET    /repository/{id}/deviceInfo
+  repository.export                                    GET    /repository/{id}/export
+  repository.fetch_remote                              GET    /repository/fetchRemote
+  repository.get                                       GET    /repository/{id}
+  repository.import                                    POST   /repository/{id}/import
+  repository.list                                      GET    /repository
+  repository.list_accept_rules                         GET    /repository/{id}/acceptRiskRule
+  repository.list_recast_rules                         GET    /repository/{id}/recastRiskRule
+  repository.sync                                      POST   /repository/{id}/sync
+  repository.update                                    PATCH  /repository/{id}
+  repository.update_mobile_data                        POST   /repository/{id}/updateMobileData
+  repository_attachment.get                            GET    /repository/{id}/attachment/{attachment_id}
+## Role
+  role.create                                          POST   /role
+  role.delete                                          DELETE /role/{id}
+  role.get                                             GET    /role/{id}
+  role.list                                            GET    /role
+  role.update                                          PATCH  /role/{id}
+## SAML
+  saml.get                                             GET    /saml/{id}
+  saml.get_metadata                                    GET    /saml/getMetadata
+  saml.list                                            GET    /saml
+  saml.update                                          PATCH  /saml/{id}
+## SSHKey
+  ssh_key.create                                       POST   /sshKey
+  ssh_key.delete                                       DELETE /sshKey
+  ssh_key.download                                     GET    /sshKey/download
+  ssh_key.install_remote_key                           POST   /sshKey/installRemoteKey
+  ssh_key.list                                         GET    /sshKey
+## Scan
+  scan.copy                                            POST   /scan/{id}/copy
+  scan.create                                          POST   /scan
+  scan.delete                                          DELETE /scan/{id}
+  scan.get                                             GET    /scan/{id}
+  scan.launch                                          POST   /scan/{id}/launch
+  scan.list                                            GET    /scan
+  scan.update                                          PATCH  /scan/{id}
+## Scan Policy
+  policy.copy                                          POST   /policy/{id}/copy
+  policy.create                                        POST   /policy
+  policy.delete                                        DELETE /policy/{id}
+  policy.export                                        POST   /policy/{id}/export
+  policy.get                                           GET    /policy/{id}
+  policy.import                                        POST   /policy/import
+  policy.list                                          GET    /policy
+  policy.list_tags                                     GET    /policy/tag
+  policy.share                                         POST   /policy/{id}/share
+  policy.update                                        PATCH  /policy/{id}
+## Scan Policy Templates
+  policy_template.get                                  GET    /policyTemplate/{id}
+  policy_template.list                                 GET    /policyTemplate
+## Scan Result
+  scan_result.copy                                     POST   /scanResult/{id}/copy
+  scan_result.delete                                   DELETE /scanResult/{id}
+  scan_result.download                                 POST   /scanResult/{id}/download
+  scan_result.email                                    POST   /scanResult/{id}/email
+  scan_result.get                                      GET    /scanResult/{id}
+  scan_result.import_file                              POST   /scanResult/import
+  scan_result.import_result                            POST   /scanResult/{id}/import
+  scan_result.list                                     GET    /scanResult
+  scan_result.pause                                    POST   /scanResult/{id}/pause
+  scan_result.resume                                   POST   /scanResult/{id}/resume
+  scan_result.stop                                     POST   /scanResult/{id}/stop
+  scan_result_attachment.get                           GET    /scanResult/{id}/attachment/{attachment_id}
+## Scan Zone
+  zone.create                                          POST   /zone
+  zone.delete                                          DELETE /zone/{id}
+  zone.get                                             GET    /zone/{id}
+  zone.list                                            GET    /zone
+  zone.update                                          PATCH  /zone/{id}
+## Scanner
+  scanner.bug_report                                   POST   /scanner/{id}/bug-report
+  scanner.create                                       POST   /scanner
+  scanner.delete                                       DELETE /scanner/{id}
+  scanner.get                                          GET    /scanner/{id}
+  scanner.health                                       GET    /scanner/{id}/health
+  scanner.list                                         GET    /scanner
+  scanner.test_scans_query                             POST   /scanner/{id}/testScansQuery
+  scanner.update                                       PATCH  /scanner/{id}
+  scanner.update_status                                POST   /scanner/updateStatus
+## Solutions
+  solutions.asset                                      POST   /solutions/{plugin_id}/asset
+  solutions.create_child                               POST   /solutions/{plugin_id}
+  solutions.list                                       POST   /solutions
+  solutions_vuln.create                                POST   /solutions/{plugin_id}/vuln
+## Status
+  status.get                                           GET    /status
+## Style
+  style.get                                            GET    /style/{id}
+  style.list                                           GET    /style
+## StyleFamily
+  style_family.get                                     GET    /styleFamily/{id}
+  style_family.list                                    GET    /styleFamily
+## System
+  system.diagnostics                                   GET    /system/diagnostics
+  system.download_debug_logs                           POST   /system/debuglogs/download
+  system.download_diagnostics                          POST   /system/diagnostics/download
+  system.download_logs                                 POST   /system/logs/download
+  system.generate_debug_logs                           POST   /system/debuglogs/generate
+  system.generate_diagnostics                          POST   /system/diagnostics/generate
+  system.get                                           GET    /system
+  system.get_debug                                     GET    /system/debug
+  system.get_fips                                      GET    /system/fips
+  system.get_locale                                    GET    /system/locale
+  system.list_locales                                  GET    /system/locales
+  system.list_log_files                                GET    /system/logFiles
+  system.log_modules                                   GET    /system/logs/modules
+  system.request_logs                                  POST   /system/logs
+  system.set_fips                                      POST   /system/fips
+  system.update_debug                                  PATCH  /system/debug
+  system.update_locale                                 PATCH  /system/locale
+## TES Admin Roles
+  tes_role.list_admin                                  GET    /tes/role/admin
+## TES User Permissions
+  tes_user_permissions.get                             GET    /tes/userPermissions
+## Tenable.sc Instance
+  sci.create                                           POST   /sci
+  sci.delete                                           DELETE /sci/{id}
+  sci.get                                              GET    /sci/{id}
+  sci.list                                             GET    /sci
+  sci.update                                           PATCH  /sci/{id}
+## Ticket
+  ticket.create                                        POST   /ticket
+  ticket.get                                           GET    /ticket/{ticket_id}
+  ticket.list                                          GET    /ticket
+  ticket.update                                        PATCH  /ticket/{ticket_id}
+## User
+  user.create                                          POST   /user
+  user.delete                                          DELETE /user/{id}
+  user.get                                             GET    /user/{id}
+  user.list                                            GET    /user
+  user.update                                          PATCH  /user/{id}
+## WAS Scan
+  was_scan.copy                                        POST   /wasScan/{id}/copy
+  was_scan.create                                      POST   /wasScan
+  was_scan.delete                                      DELETE /wasScan/{id}
+  was_scan.get                                         GET    /wasScan/{id}
+  was_scan.launch                                      POST   /wasScan/{id}/launch
+  was_scan.list                                        GET    /wasScan
+  was_scan.update                                      PATCH  /wasScan/{id}

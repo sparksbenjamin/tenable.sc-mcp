@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Scraped API docs (regenerated on demand by scripts/build_surface_data.py)
+data/docs-cache/
+
+# Test artefacts
+tests/.certs/
+
+# Local configuration and credentials — never commit these
+.env
+.env.*
+.creds
+*.pem
+*.key
+tenable.env
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store

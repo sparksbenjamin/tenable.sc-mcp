@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tenable-sc-mcp"
+version = "2.0.0"
+description = "Model Context Protocol server that exposes the entire Tenable.sc (SecurityCenter) REST API to AI agents"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "Ben Sparks" }]
+keywords = ["mcp", "tenable", "securitycenter", "tenable.sc", "vulnerability-management", "llm"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+  "Topic :: System :: Systems Administration",
+  "Intended Audience :: System Administrators",
+]
+dependencies = [
+  "mcp>=2.0.0,<3",
+  "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+http = ["starlette>=0.41", "uvicorn>=0.32"]
+test = ["pytest>=8", "pytest-asyncio>=0.24"]
+
+[project.scripts]
+tenable-sc-mcp = "tenable_sc_mcp.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/sparksbenjamin/tenable.sc-mcp"
+Issues = "https://github.com/sparksbenjamin/tenable.sc-mcp/issues"
+
+[tool.setuptools]
+packages = ["tenable_sc_mcp", "tenable_sc_mcp.tools"]
+
+[tool.setuptools.package-data]
+tenable_sc_mcp = ["py.typed"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["slow: end-to-end tests that spawn a subprocess"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]
